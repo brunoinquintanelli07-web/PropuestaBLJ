@@ -83,8 +83,7 @@
     back.style.visibility = n === 1 ? "hidden" : "visible";
     $("#nexttext").textContent = n === LAST ? "Enviar pedido" : "Siguiente";
     refresh();
-    var top = $("#pedido").getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     var h = $('.step[data-step="' + n + '"] h2');
     if (h) h.focus({ preventScroll: true });
   }
@@ -97,7 +96,6 @@
       f.hidden = plans ? plans.split(" ").indexOf(state.plan) === -1 : false;
       if (!f.hidden) f.style.setProperty("--i", i++);
     });
-    $("#s3hint").textContent = "Para tu video " + PLANS[state.plan].name + " necesitamos esto:";
   }
 
   // Estado de cada requisito
@@ -294,16 +292,22 @@
     $$(".card", c).forEach(function (el, i) { el.style.setProperty("--i", i); });
   });
 
-  // Cronómetro del marco de video en el encabezado
-  var tc = $("#tc");
-  if (reduced) { tc.textContent = "0:10"; }
-  else {
-    var t0 = performance.now();
-    setInterval(function () {
-      if (document.hidden) return;
-      var s = Math.floor(((performance.now() - t0) / 1000) % 10);
-      tc.textContent = "0:" + (s < 10 ? "0" : "") + s;
-    }, 200);
+  // Inclinación suave y brillo que sigue al puntero
+  if (!reduced && window.matchMedia("(hover: hover)").matches) {
+    $$(".card").forEach(function (c) {
+      var inner = $(".card__in", c);
+      c.addEventListener("mousemove", function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        inner.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+        inner.style.setProperty("--rx", ((0.5 - y) * 8).toFixed(2) + "deg");
+        inner.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        inner.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      });
+      c.addEventListener("mouseleave", function () {
+        inner.style.setProperty("--rx", "0deg");
+        inner.style.setProperty("--ry", "0deg");
+      });
+    });
   }
 
   show(1);
