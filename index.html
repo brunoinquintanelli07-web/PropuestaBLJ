@@ -24,6 +24,7 @@
   <div class="intro">
     <h1>Plan de videos con IA</h1>
     <p>Así sería para tus clientes pedir un video. Prueba cada paso.</p>
+    <p class="delivery">Entrega de cada video: entre 7 y 8 días como máximo.</p>
   </div>
 
   <ol class="progress" aria-label="Pasos del pedido">
@@ -47,7 +48,7 @@
           <span class="chosen">Elegido</span>
           <span class="card__name">Estándar</span>
           <span class="card__price"><b>USD 15</b> por video</span>
-          <span class="card__dur">Dura entre 10 y 12 segundos</span>
+          <span class="card__dur">Dura entre 8 y 10 segundos</span>
           <ul>
             <li>Dos avatares exclusivos de tu marca</li>
             <li>Voz generada con inteligencia artificial</li>
@@ -79,13 +80,29 @@
           <span class="chosen">Elegido</span>
           <span class="card__name">Premium</span>
           <span class="card__price"><b>USD 28</b> por video</span>
-          <span class="card__dur">Dura entre 20 y 22 segundos</span>
+          <span class="card__dur">Dura entre 18 y 20 segundos</span>
           <ul>
             <li>Tu cara con el mayor parecido posible</li>
             <li>Tu propia voz, clonada</li>
             <li>Aparecen tus productos y tu local</li>
           </ul>
           <span class="card__for">Ideal para tu marca personal, sin grabar cada video.</span>
+        </span>
+      </label>
+
+      <label class="card">
+        <input type="radio" name="plan" value="ultra">
+        <span class="card__in">
+          <span class="chosen">Elegido</span>
+          <span class="card__name">Ultra</span>
+          <span class="card__price"><b>USD 42</b> por video</span>
+          <span class="card__dur">Dura de 30 segundos a 1 minuto</span>
+          <ul>
+            <li>Tu cara con el mayor parecido posible</li>
+            <li>Tu propia voz, clonada</li>
+            <li>Aparecen tus productos y tu local</li>
+          </ul>
+          <span class="card__for">Ideal para un video largo que cuente tu historia completa.</span>
         </span>
       </label>
     </fieldset>
@@ -180,7 +197,7 @@
         <label class="check"><input type="checkbox" id="nolocal"> No quiero que aparezca mi local</label>
       </div>
 
-      <div class="field" data-plans="pro premium" data-need="persona">
+      <div class="field" data-plans="pro premium ultra" data-need="persona">
         <p class="field__title">Fotos de la persona del video <em>Obligatorio</em></p>
         <p class="field__help">Para parecerse lo más posible, las fotos deben ser:</p>
         <ul class="tips">
@@ -195,12 +212,12 @@
         </label>
       </div>
 
-      <div class="field" data-plans="pro premium" data-need="altura">
+      <div class="field" data-plans="pro premium ultra" data-need="altura">
         <p class="field__title">¿Cuánto mide la persona? <em>Obligatorio</em></p>
         <label class="num"><input type="number" inputmode="numeric" min="100" max="230" id="altura" placeholder="170"> <span>centímetros</span></label>
       </div>
 
-      <div class="field" data-plans="premium" data-need="audio">
+      <div class="field" data-plans="premium ultra" data-need="audio">
         <p class="field__title">Audio de la voz <em>Obligatorio</em></p>
         <p class="field__help">Una grabación de unos 3 minutos hablando con naturalidad. Formato MP3.</p>
         <label class="file">
@@ -237,7 +254,7 @@
   <!-- LISTO -->
   <section class="step done" data-step="5" aria-labelledby="h5" hidden>
     <h2 id="h5" tabindex="-1">¡Pedido enviado!</h2>
-    <p class="lead">Recibimos tu material. Te avisamos cuando tu video esté listo.</p>
+    <p class="lead">Recibimos tu material. Tu video estará listo en un máximo de 7 a 8 días y te avisamos apenas esté.</p>
     <p class="hint">Esto fue una prueba: no se envió nada.</p>
     <button type="button" class="btn" id="restart">Probar de nuevo</button>
   </section>

@@ -2,7 +2,8 @@
   var PLANS = {
     estandar: { name: "Estándar", price: 15 },
     pro: { name: "Pro", price: 22 },
-    premium: { name: "Premium", price: 28 }
+    premium: { name: "Premium", price: 28 },
+    ultra: { name: "Ultra", price: 42 }
   };
   var LAST = 4;
   var state = { step: 1, plan: null, qty: 1, format: null, files: {} };
@@ -59,7 +60,7 @@
       need("persona", "fotos de la persona", (state.files.persona || 0) > 0);
       need("altura", "altura", !!$("#altura").value);
     }
-    if (state.plan === "premium") need("audio", "audio de voz", (state.files.audio || 0) > 0);
+    if (state.plan === "premium" || state.plan === "ultra") need("audio", "audio de voz", (state.files.audio || 0) > 0);
     need("guion", "guion", $("#guion").value.trim().length > 0);
     return list;
   }
@@ -77,6 +78,7 @@
   function renderSummary() {
     var p = PLANS[state.plan], h = "";
     h += row("Plan", p.name + " · USD " + p.price + " por video");
+    h += row("Entrega", "Hasta 7 u 8 días como máximo");
     h += row("Cantidad", state.qty + (state.qty === 1 ? " video" : " videos"));
     h += row("Formato", esc(state.format));
     h += row("Fotos de productos", files("producto", "foto", "fotos"), (state.files.producto || 0) > 0);
@@ -87,7 +89,7 @@
       var alt = $("#altura").value;
       h += row("Altura", alt ? esc(alt) + " cm" : "Falta indicar", !!alt);
     }
-    if (state.plan === "premium") h += row("Audio de voz", files("audio", "archivo", "archivos"), (state.files.audio || 0) > 0);
+    if (state.plan === "premium" || state.plan === "ultra") h += row("Audio de voz", files("audio", "archivo", "archivos"), (state.files.audio || 0) > 0);
     var g = $("#guion").value.trim();
     h += row("Guion y aclaraciones", g ? esc(g.length > 140 ? g.slice(0, 140) + "…" : g) : "Falta escribirlo", g.length > 0);
     $("#summary").innerHTML = h;
