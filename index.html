@@ -5,27 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BLJ · Videos con IA</title>
 <meta name="description" content="Así funciona el plan de videos con inteligencia artificial de BLJ: elige tu plan, el formato y envía tu material.">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top__in">
+<header class="hero">
+  <div class="wrap hero__top">
     <span class="mark">BLJ</span>
     <span class="demo">Vista de ejemplo: no se envía nada</span>
   </div>
+
+  <div class="wrap hero__body">
+    <div class="hero__copy">
+      <h1><span class="rise"><span>Plan de videos</span></span><span class="rise"><span>con IA<i class="dot">.</i></span></span></h1>
+      <p class="hero__lead">Así sería para tus clientes pedir un video. Prueba cada paso.</p>
+      <p class="delivery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Entrega de cada video: entre 7 y 8 días como máximo.
+      </p>
+      <a class="btn btn--red" href="#pedido">
+        Empezar
+        <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="frame frame--back"></div>
+      <div class="frame">
+        <svg class="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M26 20l20 12-20 12z"/></svg>
+        <div class="frame__ui">
+          <span class="tc" id="tc">0:00</span>
+          <span class="scrub"><i></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
-<main class="wrap app">
-
-  <div class="intro">
-    <h1>Plan de videos con IA</h1>
-    <p>Así sería para tus clientes pedir un video. Prueba cada paso.</p>
-    <p class="delivery">Entrega de cada video: entre 7 y 8 días como máximo.</p>
-  </div>
+<main class="wrap app" id="pedido">
 
   <ol class="progress" aria-label="Pasos del pedido">
     <li data-p="1" class="is-now"><span>1</span>Plan</li>
@@ -178,6 +199,11 @@
     <h2 id="h3" tabindex="-1">Envíanos tu material</h2>
     <p class="hint" id="s3hint">Esto es lo que necesitamos para tu video.</p>
 
+    <div class="meter" aria-live="polite">
+      <div class="meter__bar"><i id="meterfill"></i></div>
+      <p id="metertext"></p>
+    </div>
+
     <div class="fields">
 
       <div class="field" data-need="producto">
@@ -188,6 +214,7 @@
           <span class="file__btn">Elegir fotos</span>
           <span class="file__name">Ninguna foto elegida</span>
         </label>
+        <div class="thumbs"></div>
       </div>
 
       <div class="field" data-need="local">
@@ -198,6 +225,7 @@
           <span class="file__btn">Elegir foto</span>
           <span class="file__name">Ninguna foto elegida</span>
         </label>
+        <div class="thumbs"></div>
         <label class="check"><input type="checkbox" id="nolocal"> No quiero que aparezca mi local</label>
       </div>
 
@@ -214,6 +242,7 @@
           <span class="file__btn">Elegir fotos</span>
           <span class="file__name">Ninguna foto elegida</span>
         </label>
+        <div class="thumbs"></div>
       </div>
 
       <div class="field" data-plans="pro premium ultra" data-need="altura">
@@ -229,6 +258,7 @@
           <span class="file__btn">Elegir audio</span>
           <span class="file__name">Ningún audio elegido</span>
         </label>
+        <div class="thumbs"></div>
       </div>
 
       <div class="field" data-need="guion">
@@ -257,19 +287,35 @@
 
   <!-- LISTO -->
   <section class="step done" data-step="5" aria-labelledby="h5" hidden>
+    <div class="done__mark">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l12 12 22-26"/></svg>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </div>
     <h2 id="h5" tabindex="-1">¡Pedido enviado!</h2>
     <p class="lead">Recibimos tu material. Tu video estará listo en un máximo de 7 a 8 días y te avisamos apenas esté.</p>
+
+    <ol class="timeline">
+      <li><b>Hoy</b><span>Recibimos tu material</span></li>
+      <li><b>En producción</b><span>Creamos tu video</span></li>
+      <li><b>En 7 a 8 días como máximo</b><span>Te entregamos tu video</span></li>
+    </ol>
+
     <p class="hint">Esto fue una prueba: no se envió nada.</p>
     <button type="button" class="btn" id="restart">Probar de nuevo</button>
   </section>
 
 </main>
 
+<div class="toast" id="toast" role="status"></div>
+
 <div class="bar" id="bar">
   <div class="wrap bar__in">
     <button type="button" class="btn btn--ghost" id="back">Atrás</button>
-    <p class="bar__total" id="bartotal" aria-live="polite"></p>
-    <button type="button" class="btn" id="next">Siguiente</button>
+    <p class="bar__total"><span id="bcount"></span> <b id="bnum"></b></p>
+    <button type="button" class="btn" id="next">
+      <span id="nexttext">Siguiente</span>
+      <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
   </div>
 </div>
 
