@@ -24,7 +24,7 @@ h1, h2, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 [hidden] { display: none !important; }
-.wrap { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 :focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
 h2:focus { outline: none; }
@@ -57,7 +57,11 @@ h2 { font: 800 clamp(1.8rem, 4.5vw, 2.8rem)/1.05 var(--display); font-stretch: 8
 
 /* Cards (radio) */
 .cards { display: grid; gap: 16px; margin-top: 1.75rem; }
-.plans { grid-template-columns: repeat(2, 1fr); }
+.plans { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.plans .card__in { padding: 1.25rem; }
+.plans .card input:checked + .card__in { padding: calc(1.25rem - 2px); }
+.plans .card__price b { font-size: 2.4rem; }
+.plans .card__name { margin-top: 0.25rem; }
 .formats { grid-template-columns: repeat(2, 1fr); }
 .card { display: block; cursor: pointer; position: relative; }
 .card input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -81,6 +85,10 @@ h2 { font: 800 clamp(1.8rem, 4.5vw, 2.8rem)/1.05 var(--display); font-stretch: 8
 .card__for { margin-top: auto; padding-top: 0.75rem; font-weight: 500; }
 .rec { align-self: flex-start; background: var(--red); color: var(--white); font-weight: 600; font-size: 0.85rem; padding: 0.25rem 0.6rem; }
 .formats svg { width: 52px; height: 52px; fill: none; stroke: var(--black); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.level { display: flex; gap: 4px; margin-top: 0.25rem; }
+.level i { width: 100%; max-width: 2.5rem; height: 6px; background: var(--line); }
+.l1 i:nth-child(-n+1), .l2 i:nth-child(-n+2), .l3 i:nth-child(-n+3), .l4 i:nth-child(-n+4) { background: var(--red); }
 
 /* Quantity */
 .qtybox { margin-top: 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 1.25rem 1.5rem; border: 2px solid var(--black); }
@@ -149,7 +157,10 @@ textarea { width: 100%; resize: vertical; }
 
 .done { text-align: left; padding-block: 1rem; }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
+  .plans { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
   .plans { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
