@@ -7,16 +7,26 @@
   };
   var LAST = 4;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var state = { step: 1, plan: null, qty: 1, format: null, files: {} };
+  var ORDER = ["estandar", "pro", "premium", "ultra"];
+  function emptyQty() { return { estandar: 0, pro: 0, premium: 0, ultra: 0 }; }
+  var state = { step: 1, qty: emptyQty(), format: null, files: {} };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var back = $("#back"), next = $("#next"), bar = $("#bar"), toastEl = $("#toast");
-  var bcount = $("#bcount"), bnum = $("#bnum"), qval = $("#qval");
+  var bcount = $("#bcount"), bnum = $("#bnum");
   var toastTimer, rafId, shown = 0;
 
-  function total() { return state.plan ? PLANS[state.plan].price * state.qty : 0; }
+  // Los videos de todos los planes elegidos comparten el mismo material
+  function total() { return ORDER.reduce(function (t, k) { return t + PLANS[k].price * state.qty[k]; }, 0); }
+  function videos() { return ORDER.reduce(function (t, k) { return t + state.qty[k]; }, 0); }
+  function has() {
+    for (var i = 0; i < arguments.length; i++) if (state.qty[arguments[i]] > 0) return true;
+    return false;
+  }
+  function needsPerson() { return has("pro", "premium", "ultra"); }
+  function needsAudio() { return has("premium", "ultra"); }
   function retrigger(el, cls) {
     if (reduced) return;
     el.classList.remove(cls);
@@ -46,8 +56,9 @@
   }
 
   function refresh() {
-    if (state.plan) {
-      bcount.textContent = state.qty + (state.qty === 1 ? " video ·" : " videos ·");
+    var n = videos();
+    if (n > 0) {
+      bcount.textContent = n + (n === 1 ? " video ·" : " videos ·");
       bnum.hidden = false;
       setNum(total());
     } else {
@@ -93,9 +104,12 @@
     var i = 0;
     $$(".field").forEach(function (f) {
       var plans = f.dataset.plans;
-      f.hidden = plans ? plans.split(" ").indexOf(state.plan) === -1 : false;
+      f.hidden = plans ? !has.apply(null, plans.split(" ")) : false;
       if (!f.hidden) f.style.setProperty("--i", i++);
     });
+    // Aviso cuando un campo no aplica a todos los planes elegidos
+    $$('[data-note="person"]').forEach(function (n) { n.hidden = !has("estandar"); });
+    $$('[data-note="audio"]').forEach(function (n) { n.hidden = !has("estandar", "pro"); });
   }
 
   // Estado de cada requisito
@@ -103,11 +117,11 @@
     var list = [
       { key: "producto", label: "fotos de productos", ok: (state.files.producto || 0) > 0 }
     ];
-    if (state.plan !== "estandar") {
+    if (needsPerson()) {
       list.push({ key: "persona", label: "fotos de la persona", ok: (state.files.persona || 0) > 0 });
       list.push({ key: "altura", label: "altura", ok: !!$("#altura").value });
     }
-    if (state.plan === "premium" || state.plan === "ultra") {
+    if (needsAudio()) {
       list.push({ key: "audio", label: "audio de voz", ok: (state.files.audio || 0) > 0 });
     }
     list.push({ key: "guion", label: "guion", ok: $("#guion").value.trim().length > 0 });
@@ -115,7 +129,7 @@
   }
 
   function updateFields() {
-    if (!state.plan) return;
+    if (!videos()) return;
     var r = reqs(), done = 0;
     r.forEach(function (q) {
       if (q.ok) done++;
@@ -144,20 +158,22 @@
   }
 
   function renderSummary() {
-    var p = PLANS[state.plan], h = "", i = 0;
-    h += row("Plan", p.name + " · USD " + p.price + " por video", null, i++);
+    var h = "", i = 0;
+    ORDER.forEach(function (k) {
+      var q = state.qty[k];
+      if (q > 0) h += row(PLANS[k].name, q + (q === 1 ? " video" : " videos") + " · USD " + PLANS[k].price * q, null, i++);
+    });
     h += row("Entrega", "Hasta 7 u 8 días como máximo", null, i++);
-    h += row("Cantidad", state.qty + (state.qty === 1 ? " video" : " videos"), null, i++);
     h += row("Formato", esc(state.format), null, i++);
     h += row("Fotos de productos", files("producto", "foto", "fotos"), (state.files.producto || 0) > 0, i++);
     var local = $("#nolocal").checked ? "No aparece el local" : (state.files.local ? "1 foto" : "Sin foto de local");
     h += row("Local", local, null, i++);
-    if (state.plan !== "estandar") {
+    if (needsPerson()) {
       h += row("Fotos de la persona", files("persona", "foto", "fotos"), (state.files.persona || 0) > 0, i++);
       var alt = $("#altura").value;
       h += row("Altura", alt ? esc(alt) + " cm" : "Falta indicar", !!alt, i++);
     }
-    if (state.plan === "premium" || state.plan === "ultra") {
+    if (needsAudio()) {
       h += row("Audio de voz", files("audio", "archivo", "archivos"), (state.files.audio || 0) > 0, i++);
     }
     var g = $("#guion").value.trim();
@@ -183,23 +199,34 @@
     }
   }
 
-  // Plan + formato
-  $$('input[name="plan"]').forEach(function (r) {
-    r.addEventListener("change", function () { state.plan = r.value; refresh(); });
+  // Planes combinables: cada tarjeta tiene su cantidad
+  function renderPlans() {
+    $$(".plans .card").forEach(function (c) {
+      var box = $('input[name="plan"]', c), k = box.value, q = state.qty[k];
+      box.checked = q > 0;
+      $("output", c).textContent = q > 0 ? q : 1;
+    });
+    refresh();
+  }
+  $$('input[name="plan"]').forEach(function (box) {
+    box.addEventListener("change", function () {
+      state.qty[box.value] = box.checked ? 1 : 0;
+      renderPlans();
+    });
+  });
+  $$(".plans .buy button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var card = b.closest(".card"), k = $('input[name="plan"]', card).value, q = state.qty[k];
+      if (b.dataset.act === "plus") q = Math.min(99, q + 1);
+      else q = Math.max(1, q - 1);
+      state.qty[k] = q;
+      renderPlans();
+      retrigger($("output", card), "tick");
+    });
   });
   $$('input[name="formato"]').forEach(function (r) {
     r.addEventListener("change", function () { state.format = r.value; });
   });
-
-  // Cantidad
-  function setQty(q) {
-    state.qty = q;
-    qval.textContent = q;
-    retrigger(qval, "tick");
-    refresh();
-  }
-  $("#qminus").addEventListener("click", function () { if (state.qty > 1) setQty(state.qty - 1); });
-  $("#qplus").addEventListener("click", function () { if (state.qty < 99) setQty(state.qty + 1); });
 
   // Archivos con vista previa
   function clearThumbs(inp) {
@@ -256,7 +283,7 @@
 
   // Navegación
   next.addEventListener("click", function () {
-    if (state.step === 1 && !state.plan) {
+    if (state.step === 1 && videos() === 0) {
       toast("Toca uno de los planes para continuar.");
       retrigger($(".plans"), "shake");
       return;
@@ -271,8 +298,7 @@
   back.addEventListener("click", function () { if (state.step > 1) show(state.step - 1); });
 
   $("#restart").addEventListener("click", function () {
-    state = { step: 1, plan: null, qty: 1, format: null, files: {} };
-    qval.textContent = "1";
+    state = { step: 1, qty: emptyQty(), format: null, files: {} };
     $$("input[type=radio], input[type=checkbox]").forEach(function (i) { i.checked = false; });
     $$("input[type=file]").forEach(function (i) {
       clearThumbs(i);
@@ -284,6 +310,7 @@
     $("#altura").value = "";
     $("#guion").value = "";
     $$(".field").forEach(function (f) { f.classList.remove("is-done"); });
+    renderPlans();
     show(1);
   });
 

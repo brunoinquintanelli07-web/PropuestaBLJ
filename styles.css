@@ -281,3 +281,15 @@ textarea { width: 100%; resize: vertical; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Combinar planes: cantidad dentro de cada tarjeta ---------- */
+.buy { position: relative; z-index: 2; margin-top: auto; padding-top: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.3s var(--ease), visibility 0s 0.25s; }
+.card input:checked + .card__in .buy { visibility: visible; opacity: 1; transform: none; transition: opacity 0.25s, transform 0.3s var(--ease); }
+.buy__q { font-weight: 600; color: var(--white); }
+.qty--sm button { width: 44px; height: 44px; font-size: 1.4rem; }
+.qty--sm output { min-width: 2.4rem; font-size: 1.4rem; }
+.card input:checked + .card__in .qty { border-color: #666; }
+.card input:checked + .card__in .qty button { background: var(--black); color: var(--white); }
+.card input:checked + .card__in .qty button:hover { background: var(--red); }
+.card input:checked + .card__in .qty output { color: var(--white); }
+.field__note { color: var(--grey); font-size: 0.95rem; }

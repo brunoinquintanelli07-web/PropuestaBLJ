@@ -32,13 +32,13 @@
   <!-- PASO 1 -->
   <section class="step" data-step="1" aria-labelledby="h1">
     <h2 id="h1" tabindex="-1">Elige tu plan</h2>
-    <p class="hint">Entrega: 7 a 8 días como máximo.</p>
+    <p class="hint">Puedes combinar planes. Entrega: 7 a 8 días como máximo.</p>
 
     <fieldset class="cards plans">
       <legend class="sr">Plan de video</legend>
 
       <label class="card">
-        <input type="radio" name="plan" value="estandar">
+        <input type="checkbox" name="plan" value="estandar">
         <span class="card__in">
           <span class="chosen">Elegido</span>
           <span class="level l1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -50,11 +50,19 @@
             <li>Voz con IA</li>
             <li>Tus productos y tu local</li>
           </ul>
+          <span class="buy">
+            <span class="buy__q">Videos</span>
+            <span class="qty qty--sm" role="group" aria-label="Cantidad de videos Estándar">
+              <button type="button" data-act="minus" aria-label="Quitar un video Estándar">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video Estándar">+</button>
+            </span>
+          </span>
         </span>
       </label>
 
       <label class="card">
-        <input type="radio" name="plan" value="pro">
+        <input type="checkbox" name="plan" value="pro">
         <span class="card__in">
           <span class="chosen">Elegido</span>
           <span class="level l2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -66,11 +74,19 @@
             <li>Voz con IA</li>
             <li>Tus productos y tu local</li>
           </ul>
+          <span class="buy">
+            <span class="buy__q">Videos</span>
+            <span class="qty qty--sm" role="group" aria-label="Cantidad de videos Pro">
+              <button type="button" data-act="minus" aria-label="Quitar un video Pro">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video Pro">+</button>
+            </span>
+          </span>
         </span>
       </label>
 
       <label class="card">
-        <input type="radio" name="plan" value="premium">
+        <input type="checkbox" name="plan" value="premium">
         <span class="card__in">
           <span class="chosen">Elegido</span>
           <span class="level l3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -82,11 +98,19 @@
             <li>Tu voz, clonada</li>
             <li>Tus productos y tu local</li>
           </ul>
+          <span class="buy">
+            <span class="buy__q">Videos</span>
+            <span class="qty qty--sm" role="group" aria-label="Cantidad de videos Premium">
+              <button type="button" data-act="minus" aria-label="Quitar un video Premium">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video Premium">+</button>
+            </span>
+          </span>
         </span>
       </label>
 
       <label class="card">
-        <input type="radio" name="plan" value="ultra">
+        <input type="checkbox" name="plan" value="ultra">
         <span class="card__in">
           <span class="chosen">Elegido</span>
           <span class="level l4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -98,19 +122,19 @@
             <li>Tu voz, clonada</li>
             <li>Tus productos y tu local</li>
           </ul>
+          <span class="buy">
+            <span class="buy__q">Videos</span>
+            <span class="qty qty--sm" role="group" aria-label="Cantidad de videos Ultra">
+              <button type="button" data-act="minus" aria-label="Quitar un video Ultra">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video Ultra">+</button>
+            </span>
+          </span>
         </span>
       </label>
     </fieldset>
 
-    <div class="qtybox">
-      <span class="qtybox__q" id="qlabel">¿Cuántos videos?</span>
-      <div class="qty" role="group" aria-labelledby="qlabel">
-        <button type="button" id="qminus" aria-label="Quitar un video">&minus;</button>
-        <output id="qval" aria-live="polite">1</output>
-        <button type="button" id="qplus" aria-label="Agregar un video">+</button>
-      </div>
-    </div>
-  </section>
+      </section>
 
   <!-- PASO 2 -->
   <section class="step" data-step="2" aria-labelledby="h2" hidden>
@@ -202,6 +226,7 @@
 
       <div class="field" data-plans="pro premium ultra" data-need="persona">
         <p class="field__title">Fotos de la persona <em>Obligatorio</em></p>
+        <p class="field__note" data-note="person" hidden>Solo para los videos Pro, Premium y Ultra.</p>
         <ul class="tips">
           <li>Con buena luz</li>
           <li>De frente y de ambos perfiles, o de cuerpo entero</li>
@@ -216,11 +241,13 @@
 
       <div class="field" data-plans="pro premium ultra" data-need="altura">
         <p class="field__title">Altura de la persona <em>Obligatorio</em></p>
+        <p class="field__note" data-note="person" hidden>Solo para los videos Pro, Premium y Ultra.</p>
         <label class="num"><input type="number" inputmode="numeric" min="100" max="230" id="altura" placeholder="170"> <span>cm</span></label>
       </div>
 
       <div class="field" data-plans="premium ultra" data-need="audio">
         <p class="field__title">Audio de voz <em>Obligatorio</em></p>
+        <p class="field__note" data-note="audio" hidden>Solo para los videos Premium y Ultra.</p>
         <ul class="tips">
           <li>3 minutos, en MP3</li>
         </ul>
