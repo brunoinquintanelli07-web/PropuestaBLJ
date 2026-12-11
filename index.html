@@ -23,26 +23,23 @@
 <main class="wrap app" id="pedido">
 
   <ol class="progress" aria-label="Pasos del pedido">
-    <li data-p="1" class="is-now"><span>1</span>Plan</li>
-    <li data-p="2"><span>2</span>Formato</li>
-    <li data-p="3"><span>3</span>Material</li>
-    <li data-p="4"><span>4</span>Resumen</li>
+    <li data-p="1" class="is-now"><span>1</span>Planes</li>
+    <li data-p="2"><span>2</span>Material</li>
+    <li data-p="3"><span>3</span>Resumen</li>
   </ol>
 
   <!-- PASO 1 -->
   <section class="step" data-step="1" aria-labelledby="h1">
-    <h2 id="h1" tabindex="-1">Elige tu plan</h2>
+    <h2 id="h1" tabindex="-1">Elige tus videos</h2>
     <p class="hint">Entrega: 7 a 8 días como máximo.</p>
 
-    <fieldset class="cards plans">
-      <legend class="sr">Plan de video</legend>
+    <div class="cards plans" role="group" aria-label="Planes de video">
 
-      <label class="card">
-        <input type="radio" name="plan" value="estandar">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
+      <div class="card" data-plan="estandar">
+        <div class="card__in">
+          <span class="chosen"></span>
           <span class="level l1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="card__name">Estándar</span>
+          <h3 class="card__name">Estándar</h3>
           <span class="card__price"><b>USD 15</b> por video</span>
           <span class="card__dur">8 a 10 segundos</span>
           <ul>
@@ -50,15 +47,23 @@
             <li>Voz con IA</li>
             <li>Tus productos y tu local</li>
           </ul>
-        </span>
-      </label>
+          <div class="buy">
+            <span class="buy__q">Videos de un producto</span>
+            <div class="qty qty--sm" role="group" aria-label="Cantidad de videos Estándar">
+              <button type="button" data-act="minus" aria-label="Quitar un video">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video">+</button>
+            </div>
+            <button type="button" class="add" data-act="add">Agregar · USD 15</button>
+          </div>
+        </div>
+      </div>
 
-      <label class="card">
-        <input type="radio" name="plan" value="pro">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
+      <div class="card" data-plan="pro">
+        <div class="card__in">
+          <span class="chosen"></span>
           <span class="level l2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="card__name">Pro</span>
+          <h3 class="card__name">Pro</h3>
           <span class="card__price"><b>USD 22</b> por video</span>
           <span class="card__dur">18 a 20 segundos</span>
           <ul>
@@ -66,15 +71,23 @@
             <li>Voz con IA</li>
             <li>Tus productos y tu local</li>
           </ul>
-        </span>
-      </label>
+          <div class="buy">
+            <span class="buy__q">Videos de un producto</span>
+            <div class="qty qty--sm" role="group" aria-label="Cantidad de videos Pro">
+              <button type="button" data-act="minus" aria-label="Quitar un video">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video">+</button>
+            </div>
+            <button type="button" class="add" data-act="add">Agregar · USD 22</button>
+          </div>
+        </div>
+      </div>
 
-      <label class="card">
-        <input type="radio" name="plan" value="premium">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
+      <div class="card" data-plan="premium">
+        <div class="card__in">
+          <span class="chosen"></span>
           <span class="level l3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="card__name">Premium</span>
+          <h3 class="card__name">Premium</h3>
           <span class="card__price"><b>USD 28</b> por video</span>
           <span class="card__dur">18 a 20 segundos</span>
           <ul>
@@ -82,15 +95,23 @@
             <li>Tu voz, clonada</li>
             <li>Tus productos y tu local</li>
           </ul>
-        </span>
-      </label>
+          <div class="buy">
+            <span class="buy__q">Videos de un producto</span>
+            <div class="qty qty--sm" role="group" aria-label="Cantidad de videos Premium">
+              <button type="button" data-act="minus" aria-label="Quitar un video">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video">+</button>
+            </div>
+            <button type="button" class="add" data-act="add">Agregar · USD 28</button>
+          </div>
+        </div>
+      </div>
 
-      <label class="card">
-        <input type="radio" name="plan" value="ultra">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
+      <div class="card" data-plan="ultra">
+        <div class="card__in">
+          <span class="chosen"></span>
           <span class="level l4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="card__name">Ultra</span>
+          <h3 class="card__name">Ultra</h3>
           <span class="card__price"><b>USD 42</b> por video</span>
           <span class="card__dur">30 segundos a 1 minuto</span>
           <ul>
@@ -98,145 +119,45 @@
             <li>Tu voz, clonada</li>
             <li>Tus productos y tu local</li>
           </ul>
-        </span>
-      </label>
-    </fieldset>
-
-    <div class="qtybox">
-      <span class="qtybox__q" id="qlabel">¿Cuántos videos?</span>
-      <div class="qty" role="group" aria-labelledby="qlabel">
-        <button type="button" id="qminus" aria-label="Quitar un video">&minus;</button>
-        <output id="qval" aria-live="polite">1</output>
-        <button type="button" id="qplus" aria-label="Agregar un video">+</button>
+          <div class="buy">
+            <span class="buy__q">Videos de un producto</span>
+            <div class="qty qty--sm" role="group" aria-label="Cantidad de videos Ultra">
+              <button type="button" data-act="minus" aria-label="Quitar un video">&minus;</button>
+              <output>1</output>
+              <button type="button" data-act="plus" aria-label="Agregar un video">+</button>
+            </div>
+            <button type="button" class="add" data-act="add">Agregar · USD 42</button>
+          </div>
+        </div>
       </div>
+
+    </div>
+
+    <div class="cart" aria-labelledby="carth">
+      <h3 id="carth">Tu carrito</h3>
+      <ul class="cart__list" id="cart"></ul>
+      <p class="cart__empty" id="cartempty">Aún no agregaste videos.</p>
     </div>
   </section>
 
   <!-- PASO 2 -->
   <section class="step" data-step="2" aria-labelledby="h2" hidden>
-    <h2 id="h2" tabindex="-1">Elige el formato</h2>
-
-    <fieldset class="cards formats">
-      <legend class="sr">Formato del video</legend>
-
-      <label class="card">
-        <input type="radio" name="formato" value="UGC">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
-          <span class="rec">Recomendado</span>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M8 42c0-9 7-15 16-15s16 6 16 15"/></svg>
-          <span class="card__name">UGC</span>
-          <span class="card__dur">Persona hablando a cámara</span>
-        </span>
-      </label>
-
-      <label class="card">
-        <input type="radio" name="formato" value="Podcast">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22c0 8 6 13 13 13s13-5 13-13M24 35v8M17 43h14"/></svg>
-          <span class="card__name">Podcast</span>
-        </span>
-      </label>
-
-      <label class="card">
-        <input type="radio" name="formato" value="Voz en off animada">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8M16 14v20M24 8v32M32 14v20M40 20v8"/></svg>
-          <span class="card__name">Voz en off animada</span>
-        </span>
-      </label>
-
-      <label class="card">
-        <input type="radio" name="formato" value="Cinematográfico">
-        <span class="card__in">
-          <span class="chosen">Elegido</span>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="18" width="36" height="24" rx="2"/><path d="M6 18l6-10h6l-6 10M20 18l6-10h6l-6 10M34 18l6-10"/></svg>
-          <span class="card__name">Cinematográfico</span>
-        </span>
-      </label>
-    </fieldset>
-  </section>
-
-  <!-- PASO 3 -->
-  <section class="step" data-step="3" aria-labelledby="h3" hidden>
-    <h2 id="h3" tabindex="-1">Tu material</h2>
+    <h2 id="h2" tabindex="-1">Tu material</h2>
 
     <div class="meter" aria-live="polite">
       <div class="meter__bar"><i id="meterfill"></i></div>
       <p id="metertext"></p>
     </div>
 
-    <div class="fields">
-
-      <div class="field" data-need="producto">
-        <p class="field__title">Fotos de tus productos <em>Obligatorio</em></p>
-        <label class="file">
-          <input type="file" accept="image/*" multiple data-key="producto">
-          <span class="file__btn">Elegir fotos</span>
-          <span class="file__name">Ninguna foto elegida</span>
-        </label>
-        <div class="thumbs"></div>
-      </div>
-
-      <div class="field" data-need="local">
-        <p class="field__title">Foto de tu local <em class="opt">Opcional</em></p>
-        <label class="file">
-          <input type="file" accept="image/*" data-key="local">
-          <span class="file__btn">Elegir foto</span>
-          <span class="file__name">Ninguna foto elegida</span>
-        </label>
-        <div class="thumbs"></div>
-        <label class="check"><input type="checkbox" id="nolocal"> No quiero que aparezca mi local</label>
-      </div>
-
-      <div class="field" data-plans="pro premium ultra" data-need="persona">
-        <p class="field__title">Fotos de la persona <em>Obligatorio</em></p>
-        <ul class="tips">
-          <li>Con buena luz</li>
-          <li>De frente y de ambos perfiles, o de cuerpo entero</li>
-        </ul>
-        <label class="file">
-          <input type="file" accept="image/*" multiple data-key="persona">
-          <span class="file__btn">Elegir fotos</span>
-          <span class="file__name">Ninguna foto elegida</span>
-        </label>
-        <div class="thumbs"></div>
-      </div>
-
-      <div class="field" data-plans="pro premium ultra" data-need="altura">
-        <p class="field__title">Altura de la persona <em>Obligatorio</em></p>
-        <label class="num"><input type="number" inputmode="numeric" min="100" max="230" id="altura" placeholder="170"> <span>cm</span></label>
-      </div>
-
-      <div class="field" data-plans="premium ultra" data-need="audio">
-        <p class="field__title">Audio de voz <em>Obligatorio</em></p>
-        <ul class="tips">
-          <li>3 minutos, en MP3</li>
-        </ul>
-        <label class="file">
-          <input type="file" accept="audio/mpeg,.mp3,audio/*" data-key="audio">
-          <span class="file__btn">Elegir audio</span>
-          <span class="file__name">Ningún audio elegido</span>
-        </label>
-        <div class="thumbs"></div>
-      </div>
-
-      <div class="field" data-need="guion">
-        <p class="field__title">Guion y aclaraciones <em>Obligatorio</em></p>
-        <label class="sr" for="guion">Guion y aclaraciones</label>
-        <textarea id="guion" rows="5" placeholder="Escribe aquí"></textarea>
-      </div>
-
-    </div>
+    <div id="groups"></div>
   </section>
 
-  <!-- PASO 4 -->
-  <section class="step" data-step="4" aria-labelledby="h4" hidden>
-    <h2 id="h4" tabindex="-1">Resumen</h2>
+  <!-- PASO 3 -->
+  <section class="step" data-step="3" aria-labelledby="h3" hidden>
+    <h2 id="h3" tabindex="-1">Resumen</h2>
+    <p class="hint">Entrega: 7 a 8 días como máximo.</p>
 
-    <dl class="summary" id="summary"></dl>
+    <div id="sumgroups"></div>
 
     <div class="sumtotal">
       <span>Total</span>
@@ -246,17 +167,103 @@
   </section>
 
   <!-- LISTO -->
-  <section class="step done" data-step="5" aria-labelledby="h5" hidden>
+  <section class="step done" data-step="4" aria-labelledby="h4" hidden>
     <div class="done__mark">
       <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l12 12 22-26"/></svg>
       <div class="burst" id="burst" aria-hidden="true"></div>
     </div>
-    <h2 id="h5" tabindex="-1">¡Pedido enviado!</h2>
+    <h2 id="h4" tabindex="-1">¡Pedido enviado!</h2>
     <p class="lead">Entrega en 7 a 8 días como máximo.</p>
     <button type="button" class="btn" id="restart">Probar de nuevo</button>
   </section>
 
 </main>
+
+<!-- Un grupo = un producto con sus videos, su guion y su material -->
+<template id="tpl-group">
+  <article class="group">
+    <div class="group__head">
+      <h3 class="group__title"></h3>
+      <p class="group__meta"></p>
+    </div>
+    <div class="fields">
+
+      <div class="field" data-need="nombre">
+        <p class="field__title">Nombre del producto <em>Obligatorio</em></p>
+        <input type="text" class="txt" data-f="name" maxlength="80" placeholder="Ej: Hamburguesa doble" aria-label="Nombre del producto">
+      </div>
+
+      <fieldset class="field" data-need="formato">
+        <legend class="field__title">Formato <em>Obligatorio</em></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" data-f="format" value="UGC"><span>UGC</span><small>Recomendado</small></label>
+          <label class="chip"><input type="radio" data-f="format" value="Podcast"><span>Podcast</span></label>
+          <label class="chip"><input type="radio" data-f="format" value="Voz en off animada"><span>Voz en off animada</span></label>
+          <label class="chip"><input type="radio" data-f="format" value="Cinematográfico"><span>Cinematográfico</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field" data-need="producto">
+        <p class="field__title">Fotos del producto <em>Obligatorio</em></p>
+        <label class="file">
+          <input type="file" accept="image/*" multiple data-f="producto">
+          <span class="file__btn">Elegir fotos</span>
+          <span class="file__name">Ninguna foto elegida</span>
+        </label>
+        <div class="thumbs"></div>
+      </div>
+
+      <div class="field" data-need="local">
+        <p class="field__title">Foto de tu local <em class="opt">Opcional</em></p>
+        <label class="file">
+          <input type="file" accept="image/*" data-f="local">
+          <span class="file__btn">Elegir foto</span>
+          <span class="file__name">Ninguna foto elegida</span>
+        </label>
+        <div class="thumbs"></div>
+        <label class="check"><input type="checkbox" data-f="nolocal"> No quiero que aparezca mi local</label>
+      </div>
+
+      <div class="field" data-need="persona" data-req="person">
+        <p class="field__title">Fotos de la persona <em>Obligatorio</em></p>
+        <ul class="tips">
+          <li>Con buena luz</li>
+          <li>De frente y de ambos perfiles, o de cuerpo entero</li>
+        </ul>
+        <label class="file">
+          <input type="file" accept="image/*" multiple data-f="persona">
+          <span class="file__btn">Elegir fotos</span>
+          <span class="file__name">Ninguna foto elegida</span>
+        </label>
+        <div class="thumbs"></div>
+      </div>
+
+      <div class="field" data-need="altura" data-req="person">
+        <p class="field__title">Altura de la persona <em>Obligatorio</em></p>
+        <label class="num"><input type="number" inputmode="numeric" min="100" max="230" data-f="altura" placeholder="170" aria-label="Altura en centímetros"> <span>cm</span></label>
+      </div>
+
+      <div class="field" data-need="audio" data-req="audio">
+        <p class="field__title">Audio de voz <em>Obligatorio</em></p>
+        <ul class="tips">
+          <li>3 minutos, en MP3</li>
+        </ul>
+        <label class="file">
+          <input type="file" accept="audio/mpeg,.mp3,audio/*" data-f="audio">
+          <span class="file__btn">Elegir audio</span>
+          <span class="file__name">Ningún audio elegido</span>
+        </label>
+        <div class="thumbs"></div>
+      </div>
+
+      <div class="field" data-need="guion">
+        <p class="field__title">Guion y aclaraciones <em>Obligatorio</em></p>
+        <textarea rows="5" data-f="guion" placeholder="Escribe aquí" aria-label="Guion y aclaraciones"></textarea>
+      </div>
+
+    </div>
+  </article>
+</template>
 
 <div class="toast" id="toast" role="status"></div>
 
